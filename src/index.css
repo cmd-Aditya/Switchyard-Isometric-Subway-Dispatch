@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f2eee3;
+  --paper-dark: #e8e2d3;
+  --ink: #243444;
+  --signal: #f5c518;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(36, 52, 68, 0.07) 1px, transparent 1px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.55), rgba(226, 218, 199, 0.25));
+  background-size: 22px 22px, 100% 100%;
+  color: var(--ink);
+  font-family: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+.mono {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.board-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+  overflow: visible;
+}
+
+.switch-hit {
+  cursor: pointer;
+}
+
+.switch-lever {
+  transition: transform 0.22s cubic-bezier(0.22, 1.35, 0.36, 1);
+  transform-box: view-box;
+  transform-origin: 0 0;
+}
+
+.flow-dash {
+  animation: flow 0.9s linear infinite;
+}
+
+.sel-ring {
+  animation: pulse-ring 1.3s ease-in-out infinite;
+}
+
+@keyframes flow {
+  from { stroke-dashoffset: 20; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes pulse-ring {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translate(-50%, -8px) scale(0.95); }
+  to { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+
+.toast {
+  animation: toast-in 0.18s ease-out;
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.pop-in {
+  animation: pop-in 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: #fbf9f3;
+  border: 2px solid var(--ink);
+  box-shadow: 0 4px 0 #111c27;
+  transition: transform 0.1s, box-shadow 0.1s, background 0.15s;
+}
+.btn-primary:hover {
+  background: #31475c;
+}
+.btn-primary:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #111c27;
+}
+
+.btn-ghost {
+  background: #fbf9f3;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  transition: background 0.15s, transform 0.1s;
+}
+.btn-ghost:hover {
+  background: #efe9da;
+}
+.btn-ghost:active {
+  transform: translateY(1px);
+}
+
+.switch-btn {
+  transition: transform 0.1s, background 0.15s, border-color 0.15s;
+}
+.switch-btn:active {
+  transform: scale(0.95);
+}
+
+::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #c4bba6;
+  border-radius: 3px;
+}
